@@ -4,18 +4,27 @@ Internal, multi-domain ticket tracking with a FastAPI backend, PostgreSQL persis
 
 ## Live deployment
 
-> Replace the placeholders below after you deploy (for example on [Render](https://render.com) or [Railway](https://railway.app)).
+Hosted on [Render](https://render.com) via `render.yaml` (Blueprint: **Ticket System**).
 
 | Item | URL |
 |------|-----|
-| **Frontend** | `https://YOUR-FRONTEND.onrender.com` |
-| **Backend API** | `https://YOUR-API.onrender.com` |
-| **Repository** | `https://github.com/YOUR_ORG/TicketManagement` |
+| **Frontend** | https://ticket-ui-wf1o.onrender.com |
+| **Backend API** | https://ticket-api-ibld.onrender.com |
+| **API docs (Swagger)** | https://ticket-api-ibld.onrender.com/docs |
+| **Health check** | https://ticket-api-ibld.onrender.com/health |
+| **Repository** | https://github.com/Shahi235/Multi-Domain-Ticket-Management- |
 
-Suggested layout:
+**Render environment variables**
 
-1. **Web service (API)** — root `backend/`, start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, env `DATABASE_URL` from managed PostgreSQL.
-2. **Static site (UI)** — root `frontend/`, build `npm run build`, publish `dist/`, env `VITE_API_URL` set to the public API URL **at build time** (Render “Environment” for static sites).
+| Service | Variable | Value |
+|---------|----------|--------|
+| `ticket-api` | `DATABASE_URL` | From Render Postgres (`ticket-db`) |
+| `ticket-api` | `CORS_ORIGINS` | `https://ticket-ui-wf1o.onrender.com` |
+| `ticket-ui` | `VITE_API_URL` | `https://ticket-api-ibld.onrender.com` |
+
+After changing `VITE_API_URL`, redeploy the static site so the UI build picks up the API URL.
+
+**Note:** Free-tier API services may sleep after inactivity; the first request can take ~30–60 seconds.
 
 ## Tech stack
 
